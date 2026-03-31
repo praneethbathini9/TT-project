@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - Smart Attendance</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container admin-container">
+        <h2>Admin Dashboard</h2>
+        <nav>
+            <a href="student.html">Register New Student</a> | 
+            <a href="attendance.html">Live Attendance</a> | 
+            <button onclick="logout()" style="width:auto; padding:5px 10px;">Logout</button>
+        </nav>
+        
+        <h3>Attendance Records</h3>
+        <div style="display:flex; gap:10px;">
+            <input type="date" id="dateFilter">
+            <button onclick="fetchAttendance()">Filter by Date</button>
+            <button onclick="exportCSV()">Export to CSV</button>
+        </div>
+
+        <table id="attendanceTable">
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Records injected by JS -->
+            </tbody>
+        </table>
+    </div>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
